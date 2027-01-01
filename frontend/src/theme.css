@@ -1,0 +1,14 @@
+/* "Pulse" theme: blood-red glow that follows the cursor */
+body {
+  background: radial-gradient(420px at var(--x, 50%) var(--y, 0%), rgb(225 29 72 / .10), transparent 70%) fixed, #f8fafc;
+}
+main > * { animation: rise .5s ease both; }
+main .rounded-xl, main .rounded-2xl { transition: transform .25s, box-shadow .25s; }
+main .rounded-xl:hover, main .rounded-2xl:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgb(225 29 72 / .35); }
+button { transition: transform .15s, filter .15s, background-color .2s; }
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:active:not(:disabled) { transform: scale(.96); }
+.plan:nth-child(2) { animation: beat 2.4s ease-in-out infinite; border-color: #e11d48; }
+@keyframes rise { from { opacity: 0; translate: 0 10px; } }
+@keyframes beat { 10%, 30% { scale: 1.02; } 20%, 40% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

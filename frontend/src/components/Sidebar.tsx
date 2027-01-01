@@ -139,7 +139,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Navigation List */}
       <div className="flex-1 py-4 overflow-y-auto px-2 space-y-1">
-        {menuItems.map((item) => {
+        {[...menuItems, { id: 'pricing', label: 'Plans & Billing', icon: Boxes, badge: undefined }].map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
           return (

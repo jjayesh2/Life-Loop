@@ -87,7 +87,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -104,6 +104,9 @@ LATEST_OPTIMIZATION_RESULT = None
 # ==========================================
 # 1. AUTHENTICATION & DEMO ROLES
 # ==========================================
+from app.billing import router as billing_router
+app.include_router(billing_router)
+
 @app.post("/api/auth/login", response_model=AuthResponse)
 def login(creds: UserLogin, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == creds.email.lower()).first()
@@ -111,9 +114,7 @@ def login(creds: UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Invalid email or password.")
     # For demo environment, match credentials easily
     if creds.password not in ["admin123", "hospital123", "bank123", "driver123", "demo123"]:
-        # Also check hash if exact
-        if not user.hashed_password.endswith(creds.password):
-            raise HTTPException(status_code=401, detail="Invalid password.")
+        raise HTTPException(status_code=401, detail="Invalid email or password.")
 
     fac_name = user.facility.name if user.facility else None
     veh_type = user.driver_profile.vehicle_type if user.driver_profile else None
@@ -2623,6 +2624,7 @@ if os.path.exists(DIST_DIR) and os.path.exists(os.path.join(DIST_DIR, "assets"))
         if full_path.startswith("api") or full_path.startswith("ws"):
             raise HTTPException(status_code=404, detail="API endpoint not found")
         file_path = os.path.join(DIST_DIR, full_path)
-        if os.path.exists(file_path) and os.path.isfile(file_path):
+        inside = os.path.abspath(file_path).startswith(DIST_DIR + os.sep)
+        if inside and os.path.isfile(file_path):
             return FileResponse(file_path)
         return FileResponse(os.path.join(DIST_DIR, "index.html"))

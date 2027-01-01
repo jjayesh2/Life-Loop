@@ -20,6 +20,7 @@ import { EmergencySimulatorPage } from './pages/EmergencySimulatorPage';
 import { TransfersPage } from './pages/TransfersPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { AuditTrailPage } from './pages/AuditTrailPage';
+import { PricingPage } from './pages/PricingPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 // Context
@@ -145,6 +146,8 @@ function AppContent() {
 
           {/* Page Body */}
           <main className="flex-1 p-6 max-w-7xl w-full mx-auto">
+            {currentTab === 'pricing' && <PricingPage />}
+
             {/* ----------------- ADMIN ROUTES ----------------- */}
             {(currentTab === 'admin_command' || currentTab === 'dashboard') && (
               <CommandCenter

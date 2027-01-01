@@ -21,3 +21,6 @@ test_lifeloop.db
 
 # Editor
 .vscode/
+
+__pycache__/
+*.pyc
